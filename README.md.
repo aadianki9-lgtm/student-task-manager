@@ -1,0 +1,24 @@
+
+# Student Task Manager 📚
+
+My first GitHub project!
+
+## About
+A simple task manager designed for students.
+
+## Features
+- Add tasks
+- Delete tasks
+- Mark tasks as completed
+- Save tasks using local storage
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+
+## What I Learned
+- Creating a GitHub repository
+- Uploading project files
+- Using JavaScript
+- Making commits
