@@ -1,5 +1,4 @@
 
-
 let tasks = JSON.parse(
   localStorage.getItem("tasks") || "[]"
 );
@@ -51,7 +50,7 @@ function displayTasks() {
       span.classList.add("completed");
     }
 
-    // Edit button
+    // EDIT BUTTON
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
     editButton.style.marginRight = "5px";
@@ -71,7 +70,7 @@ function displayTasks() {
       displayTasks();
     };
 
-    // Delete button
+    // DELETE BUTTON
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
 
@@ -94,4 +93,3 @@ function displayTasks() {
 }
 
 displayTasks();
-
