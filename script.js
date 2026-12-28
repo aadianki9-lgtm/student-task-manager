@@ -33,18 +33,22 @@ function displayTasks() {
   tasks.forEach((task, index) => {
     const li = document.createElement("li");
 
-    const span = document.createElement("span");
-    span.textContent = task.text;
+    const checkbox = document.createElement("input");
+checkbox.type = "checkbox";
+checkbox.checked = task.completed;
 
-    if (task.completed) {
-      span.classList.add("completed");
-    }
+checkbox.onchange = () => {
+  tasks[index].completed = checkbox.checked;
+  saveTasks();
+  displayTasks();
+};
 
-    span.onclick = () => {
-      tasks[index].completed = !tasks[index].completed;
-      saveTasks();
-      displayTasks();
-    };
+const span = document.createElement("span");
+span.textContent = task.text;
+
+if (task.completed) {
+  span.classList.add("completed");
+}
 
     const button = document.createElement("button");
     button.textContent = "Delete";
@@ -55,7 +59,7 @@ function displayTasks() {
       displayTasks();
     };
 
-    li.append(span, button);
+   li.append(checkbox, span, button);
     list.appendChild(li);
   });
 
