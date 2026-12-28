@@ -1,4 +1,5 @@
 
+
 let tasks = JSON.parse(
   localStorage.getItem("tasks") || "[]"
 );
@@ -34,32 +35,53 @@ function displayTasks() {
     const li = document.createElement("li");
 
     const checkbox = document.createElement("input");
-checkbox.type = "checkbox";
-checkbox.checked = task.completed;
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
 
-checkbox.onchange = () => {
-  tasks[index].completed = checkbox.checked;
-  saveTasks();
-  displayTasks();
-};
+    checkbox.onchange = () => {
+      tasks[index].completed = checkbox.checked;
+      saveTasks();
+      displayTasks();
+    };
 
-const span = document.createElement("span");
-span.textContent = task.text;
+    const span = document.createElement("span");
+    span.textContent = task.text;
 
-if (task.completed) {
-  span.classList.add("completed");
-}
+    if (task.completed) {
+      span.classList.add("completed");
+    }
 
-    const button = document.createElement("button");
-    button.textContent = "Delete";
+    // Edit button
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.style.marginRight = "5px";
 
-    button.onclick = () => {
+    editButton.onclick = () => {
+      const newText = prompt("Edit your task:", task.text);
+
+      if (newText === null) return;
+
+      if (newText.trim() === "") {
+        alert("Task cannot be empty!");
+        return;
+      }
+
+      tasks[index].text = newText.trim();
+      saveTasks();
+      displayTasks();
+    };
+
+    // Delete button
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+
+    deleteButton.onclick = () => {
       tasks.splice(index, 1);
       saveTasks();
       displayTasks();
     };
 
-   li.append(checkbox, span, button);
+    li.append(checkbox, span, editButton, deleteButton);
     list.appendChild(li);
   });
 
@@ -72,3 +94,4 @@ if (task.completed) {
 }
 
 displayTasks();
+
